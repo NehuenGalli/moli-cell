@@ -1,0 +1,17 @@
+.orders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.orders-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.orders-col > h2 { padding: 0 6px; font-size: 16px; font-weight: 800; }
+.orders-col > h2 span { margin-left: 6px; font-weight: 600; color: var(--muted); }
+.orders-none { padding: 22px 18px; border-radius: 24px; border: 2px dashed var(--line); color: var(--muted); text-align: center; font-size: 14px; }
+.order-card { border-radius: 24px; border: 2px solid transparent; padding: 14px 16px; background: #fff; display: flex; flex-direction: column; gap: 10px; }
+.order-card.selected { border-color: var(--violet); }
+.order-card > button.main { display: flex; flex-direction: column; gap: 7px; text-align: left; width: 100%; overflow-wrap: anywhere; }
+.order-card .top { display: flex; justify-content: space-between; gap: 10px; font-size: 16px; }
+.order-card .where { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; color: var(--muted); }
+.order-card .where svg { color: var(--violet); }
+.order-results { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; padding: 6px; border-radius: 22px; border: 1px solid var(--line); }
+.order-item { display: flex; align-items: center; gap: 10px; }
+.order-item > .txt { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.order-item > strong { min-width: 66px; text-align: right; }
+@media (max-width: 1100px) and (min-width: 769px) { .orders { gap: 12px; } .order-card { padding: 12px; } }
+@media (max-width: 768px) { .orders { grid-template-columns: minmax(0, 1fr); } .orders-col > h2 { display: none; } .order-item > strong { display: none; } }

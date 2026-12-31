@@ -1,0 +1,134 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import App from '../App';
+
+const { product } = vi.hoisted(() => ({ product: {
+  id: 1,
+  name: 'Equipo de prueba',
+  descripcion: 'Descripción',
+  precio: 1000,
+  precio_costo: 500,
+  stock: 5,
+  activo: true,
+  destacado: true,
+  descuento: false,
+  img_url: 'https://cdn.example/equipo.webp',
+  imagenes: ['https://cdn.example/equipo.webp'],
+  marca: 'Marca',
+  categorias: [{ id: 1, name: 'Celulares' }],
+  especificaciones: { RAM: '8 GB' },
+} }));
+
+vi.mock('../services', () => ({
+  categoriaService: { obtenerCategorias: vi.fn().mockResolvedValue([{ id: 1, name: 'Celulares' }]) },
+  productoService: {
+    obtenerProductos: vi.fn().mockResolvedValue([product]),
+    obtenerCatalogo: vi.fn().mockResolvedValue({ productos: [product], pagination: { totalItems: 1, totalPages: 1 }, facetas: { categorias: [], marcas: [] } }),
+    obtenerProductoPorId: vi.fn().mockResolvedValue(product),
+  },
+  tecnicoService: { consultarSeguimiento: vi.fn().mockResolvedValue(null) },
+}));
+
+vi.mock('../services/productoService', () => ({
+  productoService: { obtenerProductos: vi.fn().mockResolvedValue([product]) },
+}));
+
+vi.mock('../admin/services/adminApi', () => ({
+  loginAdmin: vi.fn().mockResolvedValue({ success: true, usuario: { id: 1, email: 'admin@test.com', rol: 'admin' } }),
+  fetchAdminResumen: vi.fn().mockResolvedValue({
+    productos_activos: 1,
+    productos_stock_bajo: 1,
+    alertas_stock: [product],
+    reparaciones_activas: 1,
+    reparaciones_recientes: [{ id: 1, codigo_seguimiento: 'MC-ABC123', cliente_nombre: 'Ana', dispositivo: 'A', estado: 'Pendiente' }],
+    ventas_totales: 1,
+  }),
+  fetchAdminProductos: vi.fn().mockResolvedValue([product]),
+  fetchAdminCategorias: vi.fn().mockResolvedValue([{ id: 1, name: 'Celulares' }]),
+  fetchAdminMarcas: vi.fn().mockResolvedValue([{ id: 1, name: 'Marca' }]),
+  fetchAdminReparaciones: vi.fn().mockResolvedValue({ servicios: [], pagination: { totalItems: 0, totalPages: 1, currentPage: 1, limit: 20 } }),
+  fetchAdminVentas: vi.fn().mockResolvedValue({ data: [], pagination: { totalItems: 0, totalPages: 1, currentPage: 1, limit: 15 } }),
+  fetchAdminGastos: vi.fn().mockResolvedValue({ gastos: [], resumen: {}, pagination: { totalItems: 0, totalPages: 1, currentPage: 1, limit: 20 } }),
+  fetchAdminDeudas: vi.fn().mockResolvedValue({ deudas: [], resumen: {}, pagination: { totalItems: 0, totalPages: 1, currentPage: 1, limit: 20 } }),
+  fetchAdminGanancias: vi.fn().mockResolvedValue({ resumen: { ingresos_totales: 0, egresos_totales: 0, ganancia_neta: 0 }, detalle: { ventas: [], servicios: [], gastos: [], deudas: [], cobros: [] } }),
+  fetchAdminPedidos: vi.fn().mockResolvedValue({ pedidos: [], resumen: {}, pagination: { totalItems: 0, totalPages: 1, currentPage: 1, limit: 20 } }),
+  createAdminProducto: vi.fn(),
+  updateAdminProducto: vi.fn(),
+  deleteAdminProducto: vi.fn(),
+  reactivarAdminProducto: vi.fn(),
+  createAdminCategoria: vi.fn(),
+  deleteAdminCategoria: vi.fn(),
+  createAdminMarca: vi.fn(),
+  deleteAdminMarca: vi.fn(),
+  createAdminReparacion: vi.fn(),
+  updateAdminReparacion: vi.fn(),
+  deleteAdminReparacion: vi.fn(),
+  createAdminVenta: vi.fn(),
+}));
+
+const renderRoute = (route, authenticated = false) => {
+  if (authenticated) {
+    sessionStorage.setItem('molicell_admin_user', JSON.stringify({ id: 1, email: 'admin@test.com', rol: 'admin' }));
+  }
+  return render(
+    <MemoryRouter initialEntries={[route]}>
+      <App />
+    </MemoryRouter>,
+  );
+};
+
+describe('smoke test de todas las rutas', () => {
+  beforeAll(() => {
+    window.scrollTo = vi.fn();
+    window.matchMedia = vi.fn().mockReturnValue({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() });
+    globalThis.ResizeObserver = class {
+      observe() {}
+      disconnect() {}
+    };
+  });
+
+  beforeEach(() => sessionStorage.clear());
+
+  it.each([
+    ['/', /Catálogo Completo/i],
+    ['/catalogo', /Catálogo completo/i],
+    ['/contacto', /Contactanos/i],
+    ['/servicio-tecnico', /Servicio Técnico/i],
+    ['/producto/1', /Equipo de prueba/i],
+    ['/no-existe', /No encontramos esta página/i],
+    ['/admin/login', /Panel de Moli-Cell/i],
+  ])('renderiza la ruta pública %s', async (route, expected) => {
+    renderRoute(route);
+    await waitFor(() => expect(screen.getAllByText(expected).length).toBeGreaterThan(0));
+  });
+
+  it('la tienda no enlaza al panel y solo el panel lleva noindex', async () => {
+    const { container, unmount } = renderRoute('/');
+    await screen.findAllByText(/Catálogo Completo/i);
+    fireEvent.click(screen.getByRole('button', { name: /menú/i }));
+    expect(container.querySelectorAll('a[href^="/admin"]')).toHaveLength(0);
+    expect(document.querySelector('meta[name="robots"]')).toBeNull();
+    unmount();
+
+    renderRoute('/admin/login');
+    await screen.findByText(/Panel de Moli-Cell/i);
+    expect(document.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+  });
+
+  it.each([
+    ['/admin', /^Para resolver$/i],
+    ['/admin/productos', /^Productos$/i],
+    ['/admin/categorias-marcas', /^Categorías y marcas$/i],
+    ['/admin/reparaciones', /^Servicio técnico$/i],
+    ['/admin/ventas', /^Ventas$/i],
+    ['/admin/ventas/nueva', /^Nueva venta$/i],
+    ['/admin/gastos', /^Gastos$/i],
+    ['/admin/deudores', /^Deudores$/i],
+    ['/admin/ganancias', /^Ganancias$/i],
+    ['/admin/pedidos', /^Pedidos$/i],
+  ])('renderiza la ruta protegida %s con sesión válida', async (route, expected) => {
+    renderRoute(route, true);
+    await waitFor(() => expect(screen.getAllByText(expected).length).toBeGreaterThan(0));
+  });
+});

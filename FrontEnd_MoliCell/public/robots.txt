@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://molicell.com.ar/sitemap.xml

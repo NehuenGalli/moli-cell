@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Montserrat:wght@900&display=swap');
+
+:root {
+  /* Identidad de la tienda pública: verde lima del logo. */
+  --color-brand-green: #B7FA42;
+  --color-brand-green-dark: #3C6F16;
+  --color-brand-green-hover: #A5E536;
+  --color-brand-green-soft: #F1FADB;
+
+  /* Escala de Grises y Neutros */
+  --color-black: #111111;
+  /* Texto primario, header, fondos oscuros */
+  --color-gray-100: #F5F5F5;
+  /* Fondo base de la web, secciones alternas */
+  --color-white: #FFFFFF;
+  /* Tarjetas de productos, dropdowns, modales */
+
+  /* Estados del sistema */
+  --color-danger: #DC2626;
+  /* Errores, alertas, sin stock */
+
+  /* Tipografía */
+  --font-family-base: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Radios */
+  --radius-md: 6px;
+  /* Cards de producto, contenedores principales */
+  --radius-lg: 8px;
+  /* Drawers, modales, menú desplegable */
+
+  /* Transiciones y Animaciones */
+  --transition-fast: 160ms ease-out;
+  /* Hover en tarjetas, cambios de color en botones */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Offset para que el navbar fijo no tape los títulos de sección al scrollear */
+section[id], div[id], main[id] {
+  scroll-margin-top: 85px;
+}
+
+body {
+  font-family: var(--font-family-base);
+  background-color: var(--color-gray-100);
+  color: var(--color-black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--font-family-base);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}

@@ -1,0 +1,11 @@
+export { productoService } from './productoService';
+export { categoriaService } from './categoriaService';
+export { marcaService } from './marcaService';
+export { authService } from './authService';
+export { tecnicoService } from './tecnicoService';
+export { ventaService } from './ventaService';
+export { dashboardService } from './dashboardService';
+export { gastoService } from './gastoService';
+export { deudaService } from './deudaService';
+export { gananciaService } from './gananciaService';
+export { pedidoService } from './pedidoService';

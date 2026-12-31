@@ -1,0 +1,30 @@
+.home-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.home-actions a {
+  padding: 16px 28px;
+  border-radius: 30px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast);
+}
+
+.home-action-catalog {
+  background: var(--color-violet);
+  color: var(--color-white);
+}
+
+.home-action-catalog:hover {
+  background: var(--color-violet-dark);
+}
+
+.home-action-quote {
+  background: var(--color-brand-green-soft);
+}
+
+.home-action-quote:hover {
+  background: var(--color-brand-green);
+}

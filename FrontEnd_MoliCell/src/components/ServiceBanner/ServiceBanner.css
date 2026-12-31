@@ -1,0 +1,101 @@
+/* Seguimiento de reparaciones en el inicio */
+.service-banner-section {
+  padding: 72px 24px 0;
+}
+
+.service-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 60px;
+  max-width: 1392px;
+  margin: 0 auto;
+  padding: 56px clamp(24px, 5.3vw, 76px);
+  border-radius: 20px 88px 20px 88px;
+  background: var(--color-violet);
+  color: var(--color-white);
+}
+
+.service-banner-content {
+  flex: 1 1 340px;
+}
+
+.service-banner h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.service-banner p {
+  margin-top: 12px;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.service-banner-form {
+  flex: 1 1 320px;
+  display: flex;
+  max-width: 470px;
+  padding: 6px;
+  border-radius: 32px;
+  background: var(--color-white);
+}
+
+.service-banner-form:focus-within {
+  outline: 3px solid var(--color-brand-green);
+  outline-offset: 2px;
+}
+
+.service-banner-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 20px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-ink);
+  font: 500 1rem var(--font-family-base);
+}
+
+.service-banner-form button {
+  padding: 15px 26px;
+  border-radius: 26px;
+  background: var(--color-brand-green);
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.service-banner-form button:hover {
+  background: var(--color-brand-green-hover);
+}
+
+@media (max-width: 768px) {
+  .service-banner-section {
+    padding: 48px 12px 0;
+  }
+
+  .service-banner {
+    flex-flow: column nowrap;
+    align-items: stretch;
+    gap: 20px;
+    padding: 36px 24px;
+    border-radius: 14px 56px 14px 56px;
+  }
+
+  .service-banner-content,
+  .service-banner-form {
+    flex: none;
+  }
+
+  .service-banner h2 {
+    font-size: 1.75rem;
+  }
+
+  .service-banner p {
+    margin-top: 8px;
+    font-size: 1rem;
+  }
+}

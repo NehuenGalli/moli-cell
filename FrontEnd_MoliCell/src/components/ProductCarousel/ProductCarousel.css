@@ -1,0 +1,159 @@
+/* Fila deslizable de productos: ofertas, destacados, fundas y repuestos */
+.product-carousel {
+  max-width: 1288px;
+  margin: 0 auto;
+  padding: 64px 24px 0;
+}
+
+.product-carousel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.product-carousel-header h2 {
+  font-size: var(--store-h2);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.product-carousel-header p {
+  margin-top: 6px;
+  color: var(--color-muted);
+}
+
+.product-carousel-actions,
+.product-carousel-nav {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.product-carousel-actions {
+  gap: 20px;
+}
+
+.product-carousel-nav {
+  gap: 8px;
+}
+
+.product-carousel-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--color-violet);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.product-carousel-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Oculto a la vista; el lector de pantalla lee el enlace completo. */
+.product-carousel-link-detail {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.product-carousel-nav button {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-lilac);
+  color: var(--color-violet);
+  transition: background-color var(--transition-fast);
+}
+
+.product-carousel-nav button:hover:not(:disabled) {
+  background: var(--color-brand-green);
+}
+
+.product-carousel-nav button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.product-carousel-track {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.product-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cinco por fila en compu */
+.product-carousel-track > * {
+  flex: 0 0 max(200px, calc((100% - 88px) / 5));
+  width: max(200px, calc((100% - 88px) / 5));
+  scroll-snap-align: start;
+}
+
+.product-carousel-skeleton {
+  aspect-ratio: 3 / 5;
+  border-radius: var(--radius-photo);
+  background: var(--color-lilac);
+  animation: product-carousel-pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes product-carousel-pulse {
+  to { opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-carousel-skeleton {
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .product-carousel {
+    padding: 44px 14px 0;
+  }
+
+  .product-carousel-header {
+    margin-bottom: 14px;
+  }
+
+  .product-carousel-header p {
+    font-size: 0.9rem;
+  }
+
+  .product-carousel-nav {
+    display: none;
+  }
+
+  /* Los productos llegan al borde de la pantalla: se nota que se puede deslizar. */
+  .product-carousel-track {
+    gap: 12px;
+    margin: 0 -14px;
+    padding-inline: 14px;
+    scroll-padding-inline: 14px;
+  }
+
+  .product-carousel-track > * {
+    flex-basis: 172px;
+    width: 172px;
+  }
+
+  .product-carousel-track > .spare-help {
+    flex-basis: 232px;
+    width: 232px;
+  }
+}

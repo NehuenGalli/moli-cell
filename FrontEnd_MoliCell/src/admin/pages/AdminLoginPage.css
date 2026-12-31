@@ -1,0 +1,13 @@
+.login { min-height: 100vh; min-height: 100dvh; display: flex; background: var(--violet-dark); }
+.login-brand { flex: 1 1 45%; display: grid; place-items: center; padding: 40px; }
+.login-brand img { width: 300px; max-width: 60%; }
+.login main { flex: 1 1 55%; display: grid; place-items: center; padding: 48px 32px; border-radius: 72px 0 0 72px; background: var(--bg); }
+.login form { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 20px; }
+.login h1 { margin-bottom: 6px; font-size: 32px; font-weight: 800; letter-spacing: -.03em; }
+@media (max-width: 768px) {
+  .login { flex-direction: column; }
+  .login-brand { flex: 1; padding: 24px; }
+  .login-brand img { width: 170px; }
+  .login main { flex: none; padding: 36px 24px calc(40px + env(safe-area-inset-bottom)); border-radius: 56px 0 0 0; }
+  .login h1 { font-size: 28px; }
+}

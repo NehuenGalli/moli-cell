@@ -1,0 +1,15 @@
+/* Vista previa de los comprobantes en papel de 58 mm. */
+.ticket-paper { width: 264px; margin: 0 auto; padding: 22px 18px; background: #fff; color: #000; font-size: 13px; line-height: 1.4; display: flex; flex-direction: column; gap: 10px; }
+.ticket-stage { background: #F6F4FA; border-radius: 22px; padding: 22px 12px; }
+.ticket-paper h4 { font-size: 18px; letter-spacing: 0; text-align: center; }
+.ticket-paper .ticket-subtitle, .ticket-paper .ticket-repair-subtitle { text-align: center; }
+.ticket-paper .ticket-divider, .ticket-paper .ticket-repair-divider { border-top: 1.5px dashed #000; }
+.ticket-paper .meta-row, .ticket-paper .ticket-total-box { display: flex; justify-content: space-between; gap: 12px; }
+.ticket-paper .meta-row > :last-child { text-align: right; overflow-wrap: anywhere; }
+.ticket-paper .ticket-total-box { font-size: 18px; font-weight: 800; }
+.ticket-paper table { width: 100%; border-collapse: collapse; }
+.ticket-paper th, .ticket-paper td { padding: 3px 0; text-align: left; vertical-align: top; }
+.ticket-paper th { font-size: 12px; }
+.ticket-paper td:last-child, .ticket-paper th:last-child { text-align: right; white-space: nowrap; font-weight: 700; }
+.ticket-paper .box-title { font-weight: 700; }
+.ticket-paper .ticket-footer, .ticket-paper .ticket-repair-footer { text-align: center; font-weight: 700; }

@@ -1,0 +1,27 @@
+.profits { flex: 1; display: grid; grid-template-columns: minmax(340px, 400px) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.profits-sum { display: flex; flex-direction: column; gap: 14px; padding: 24px; }
+.profits-net { padding: 24px 28px; border-radius: 44px 14px 44px 14px; background: var(--violet); color: #fff; }
+.profits-net.loss { background: var(--red); }
+.profits-net h2 { font-size: 15px; font-weight: 600; letter-spacing: 0; color: #E9E0FA; }
+.profits-net p { font-size: 46px; line-height: 1.15; font-weight: 800; letter-spacing: -.04em; }
+.profits-sum h3 { margin: 8px 0 12px; font-size: 16px; font-weight: 800; }
+.profits-sum dl { display: flex; flex-direction: column; gap: 12px; }
+.profits-sum dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.profits-sum dt small { display: block; font-size: 13px; color: var(--muted); }
+.profits-sum dd { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.profits-detail { padding: 10px 10px 16px; display: flex; flex-direction: column; gap: 6px; }
+.profits-tabs { display: flex; gap: 4px 22px; flex-wrap: wrap; padding: 0 14px; }
+.profits-tabs button { min-height: 50px; padding: 0 4px; border-bottom: 3px solid transparent; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.profits-tabs button span { font-weight: 600; font-variant-numeric: tabular-nums; }
+.profits-tabs button[aria-selected="true"] { color: var(--violet); border-color: var(--violet); }
+.profits-foot { margin-top: auto; padding: 0 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+@media (max-width: 1100px) { .profits { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 768px) {
+  .profits { gap: 14px; }
+  .profits-sum { padding: 0; background: none; border-radius: 0; }
+  .profits-sum > section { background: #fff; border-radius: 26px; padding: 18px; }
+  .profits-sum h3 { margin: 0 0 12px; }
+  .profits-net { padding: 20px 24px; }
+  .profits-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .profits-detail .adm-mlist { padding: 0 8px; }
+}

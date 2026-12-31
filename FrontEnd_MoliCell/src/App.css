@@ -1,0 +1,107 @@
+/* =========================================================
+   ESTILOS GENERALES DE LA APLICACIÓN
+   ========================================================= */
+
+.app-container {
+  --color-violet: #3B1A80;
+  --color-violet-dark: #21103F;
+  --color-lilac: #F6F4FA;
+  --color-ink: #1C1628;
+  --color-muted: #5D5670;
+  --color-black: var(--color-ink);
+  --radius-md: 18px;
+  --radius-lg: 22px;
+  --radius-photo: 22px;
+  /* Dos esquinas amplias en diagonal, como las curvas de la imagen del local. */
+  --radius-leaf: 56px 18px 56px 18px;
+  --radius-leaf-lg: 88px 20px 88px 20px;
+  --store-h2: 2rem;
+  --store-header-height: 84px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-white);
+  color: var(--color-black, #111111);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+}
+
+/* Feedback visual estable mientras se descargan las rutas diferidas. */
+.route-fallback,
+.admin-route-fallback {
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #475569;
+  font-weight: 600;
+}
+
+.admin-route-fallback {
+  width: 100%;
+  min-height: 55vh;
+  background: #f8fafc;
+}
+
+.route-loading-spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #cbd5e1;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: route-loading-spin 0.7s linear infinite;
+}
+
+@keyframes route-loading-spin {
+  to { transform: rotate(360deg); }
+}
+
+.app-container :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid #8E6FD0;
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .app-container {
+    --store-header-height: 68px;
+    --store-h2: 1.42rem;
+  }
+}
+.store-load-error {
+  max-width: 1280px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+/* Página no encontrada */
+.not-found-page {
+  max-width: 600px;
+  margin: 100px auto;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.not-found-page h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.not-found-page p {
+  color: #666666;
+  margin-bottom: 24px;
+}
+
+.not-found-page a {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: var(--color-violet);
+  color: #FFFFFF;
+  border-radius: 28px;
+  font-weight: 700;
+  text-decoration: none;
+}

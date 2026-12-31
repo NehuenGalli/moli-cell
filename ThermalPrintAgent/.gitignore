@@ -1,0 +1,8 @@
+MoliCellThermalPrintAgent.exe
+agent.config.json
+node_modules/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+

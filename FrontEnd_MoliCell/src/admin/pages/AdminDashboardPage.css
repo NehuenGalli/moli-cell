@@ -1,0 +1,30 @@
+.home-row { display: grid; gap: 20px; align-items: stretch; }
+.home-row.top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr); }
+.home-row.bottom { flex: 1; grid-template-columns: minmax(0, 2.1fr) minmax(320px, 1fr); }
+.home-today { display: flex; flex-direction: column; justify-content: space-between; gap: 26px; padding: 30px 34px; border-radius: 56px 18px 56px 18px; background: var(--violet); color: #fff; }
+.home-today h2 { font-size: 16px; font-weight: 600; letter-spacing: 0; color: #E4DAF7; }
+.home-today .amount { font-size: clamp(40px, 4.4vw, 60px); line-height: 1.15; font-weight: 800; letter-spacing: -.04em; }
+.home-today a:not(.adm-btn) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.home-todo { display: flex; align-items: center; gap: 14px; min-height: 58px; border-top: 1px solid var(--line-soft); }
+.home-todo:hover strong { color: var(--violet); }
+.home-todo .bubble { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--violet); }
+.home-todo > .txt { flex: 1; display: flex; flex-direction: column; }
+.home-todo .value { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.home-stock li { display: flex; align-items: center; gap: 12px; min-height: 60px; border-top: 1px solid var(--line-soft); }
+.home-stock li > .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.home-stock strong { line-height: 1.3; overflow-wrap: anywhere; }
+
+@media (max-width: 1100px) { .home-row.top, .home-row.bottom { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 768px) {
+  .home-row { gap: 14px; }
+  .home-today { gap: 14px; padding: 22px 24px 24px; border-radius: 44px 14px 44px 14px; }
+  .home-today .amount { font-size: 46px; }
+  .home-today .adm-row { flex-wrap: nowrap; }
+  .home-today .adm-btn { flex: 1; padding: 0 8px; }
+  .home-today .adm-btn svg { display: none; }
+  .home-todo { min-height: 56px; }
+  .home-todo:first-of-type { border-top: 0; }
+  .home-todo small, .home-todo-head { display: none; }
+  .home-todo .bubble { width: auto; background: none; }
+  .home-todo .value { font-size: 19px; }
+}

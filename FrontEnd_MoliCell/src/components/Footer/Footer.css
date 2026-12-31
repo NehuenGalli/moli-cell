@@ -1,0 +1,261 @@
+/* =========================================================
+   FOOTER SITE — MOLI-CELL
+   ========================================================= */
+
+.footer-site {
+  width: 100%;
+  background-color: var(--color-violet-dark);
+  border-radius: 72px 0 0 0;
+  color: #FFFFFF;
+  font-family: var(--font-family-base);
+  margin-top: auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── CONTENIDO PRINCIPAL DEL FOOTER ─── */
+.footer-main-content {
+  padding: 56px 0 48px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 36px;
+  box-sizing: border-box;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Columna Marca */
+.footer-logo-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #FFFFFF;
+}
+
+.footer-logo-img {
+  width: 136px;
+  height: 102px;
+  object-fit: contain;
+}
+
+.footer-brand-desc {
+  font-size: 0.84rem;
+  color: #C9C0DC;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 300px;
+}
+
+/* Botones Redes Sociales */
+.footer-social-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.social-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--color-violet);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition-fast, 160ms ease-out);
+}
+
+.social-btn:hover {
+  transform: translateY(-2px);
+  background-color: var(--color-brand-green, #B7FA42);
+  color: var(--color-black, #111111);
+  border-color: var(--color-brand-green, #B7FA42);
+}
+
+.social-btn.whatsapp:hover {
+  background-color: #25D366;
+  border-color: #25D366;
+}
+
+.social-btn.instagram:hover {
+  background-color: #E1306C;
+  border-color: #E1306C;
+}
+
+.social-btn.facebook:hover {
+  background-color: #1877F2;
+  border-color: #1877F2;
+  color: #FFFFFF;
+}
+
+/* Títulos de Columna */
+.footer-col-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 4px 0;
+  letter-spacing: 0.4px;
+}
+
+/* Listas de Enlaces */
+.footer-links-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links-list a {
+  font-size: 0.84rem;
+  color: #C9C0DC;
+  text-decoration: none;
+  transition: color var(--transition-fast, 160ms ease-out), transform var(--transition-fast, 160ms ease-out);
+  display: inline-block;
+}
+
+.footer-links-list a:hover {
+  color: #FFFFFF;
+  transform: translateX(3px);
+}
+
+/* ─── BARRA INFERIOR DE COPYRIGHT ─── */
+.footer-bottom-bar {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 16px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-bottom-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.copyright-text {
+  font-size: 0.8rem;
+  color: #C9C0DC;
+  margin: 0;
+}
+
+/* ─── RESPONSIVE BREAKPOINTS ─── */
+@media (max-width: 1024px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .footer-col-brand {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-site {
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-main-content {
+    padding: 40px 0 32px;
+  }
+
+  .footer-container {
+    padding: 0 20px;
+    gap: 28px 20px;
+  }
+
+  /* Logo a la izquierda, redes a la derecha y la descripción debajo. */
+  .footer-col-brand {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .footer-logo-img {
+    width: 100px;
+    height: 75px;
+    object-position: left center;
+  }
+
+  .footer-brand-desc {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    max-width: none;
+    color: #C9C0DC;
+  }
+
+  .footer-social-links {
+    margin: 0;
+  }
+
+  .social-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Categorías ocupa todo el ancho; Tienda y Empresa quedan lado a lado. */
+  .footer-col-categories {
+    grid-column: 1 / -1;
+  }
+
+  .footer-col-categories .footer-links-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+
+  .footer-col {
+    gap: 8px;
+  }
+
+  .footer-col-title {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .footer-links-list {
+    gap: 0;
+  }
+
+  .footer-links-list a {
+    padding: 8px 0;
+    font-size: 0.9rem;
+    color: #C9C0DC;
+  }
+
+  /* A la izquierda para que no lo tape el botón flotante de WhatsApp. */
+  .footer-bottom-container {
+    padding: 0 20px;
+    text-align: left;
+  }
+
+  .copyright-text {
+    font-size: 0.75rem;
+  }
+}

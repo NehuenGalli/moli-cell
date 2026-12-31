@@ -1,0 +1,20 @@
+.repair-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.repair-steps button { min-height: 52px; display: flex; flex-direction: column; gap: 8px; text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); }
+.repair-steps button::before { content: ''; width: 100%; height: 8px; border-radius: 999px; background: #D8CFEA; }
+.repair-steps button.done { color: var(--ink); }
+.repair-steps button.done::before { background: var(--violet); }
+.repair-steps button[aria-current] { font-weight: 800; }
+.repair-steps button:hover:not([aria-current])::before { background: #8E6FD0; }
+
+/* Tarjeta del celular: a la derecha, el estado y abajo el lápiz para editar. */
+.repair-card { display: flex; gap: 10px; }
+.repair-card > .main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; text-align: left; overflow-wrap: anywhere; }
+.repair-card .name { font-size: 16px; }
+.repair-card > .side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+
+@media (max-width: 768px) {
+  .repair-steps { grid-template-columns: 1fr; gap: 0; }
+  .adm .repair-steps button { flex-direction: row; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px 0 8px; border-radius: 999px; font-size: 15px; }
+  .repair-steps button::before { flex: none; width: 24px; height: 24px; border-radius: 50%; }
+  .repair-steps button[aria-current] { background: var(--lime-soft); }
+}
