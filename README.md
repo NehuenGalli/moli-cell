@@ -52,14 +52,6 @@ ThermalPrintAgent/    Programa que imprime los tickets en la PC del local
 
 En el backend, cada solicitud recorre `routes → controllers → services → repositories`. Los services tienen las reglas del negocio y reciben sus dependencias por inyección, así que se prueban sin base de datos. Hay un test que falla si una capa importa algo que no le corresponde.
 
-## Decisiones que vale la pena mirar
-
-- **El stock no se vende dos veces.** Cada venta corre en una transacción que bloquea los productos antes de validar el stock. Hay pruebas con solicitudes simultáneas. → [`venta.service.js`](BackEnd_MoliCell/src/services/venta.service.js), [`unitOfWork.js`](BackEnd_MoliCell/src/repositories/unitOfWork.js)
-- **Los importes los calcula el servidor.** El navegador manda productos y cantidades; el precio, el descuento y el total salen del backend. Cada venta guarda el precio y el costo del momento, para que las ganancias pasadas no cambien si después sube un precio. → [`importes.js`](BackEnd_MoliCell/src/domain/importes.js)
-- **Sesión en cookie `HttpOnly`, con protección CSRF.** También hay límite de intentos, cabeceras de seguridad y validación de todo lo que entra. → [`authMiddleware.js`](BackEnd_MoliCell/src/middlewares/authMiddleware.js), [`index.js`](BackEnd_MoliCell/index.js)
-- **Los productos se ven bien al compartirlos.** WhatsApp no ejecuta JavaScript, así que una función completa el título, la foto y la descripción antes de enviar la página. Si la API no responde a tiempo, la página se abre igual. → [`functions/producto/[id].js`](FrontEnd_MoliCell/functions/producto/%5Bid%5D.js)
-- **Imprimir sin diálogos.** El navegador no puede hablar directo con una impresora térmica. Un programa chico en la PC del local recibe el ticket y lo imprime. → [`agent.js`](ThermalPrintAgent/agent.js)
-
 ## Probarlo en tu compu
 
 Hace falta Node.js 22 y PostgreSQL.
